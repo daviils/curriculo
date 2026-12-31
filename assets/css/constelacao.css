@@ -1,0 +1,189 @@
+:root {
+    --fundo: #0b0f15;
+    --texto: #f8fafc;
+    --suave: #b3bfcd;
+    --ambar: #ffb400;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    overflow-x: clip;
+}
+
+#constelacao {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+#constelacao.pronta { opacity: 1; }
+
+main,
+footer { position: relative; z-index: 1; }
+
+/* o rodapé fica dentro da última cena */
+footer { margin-top: -4.5rem; text-align: center; font-size: .9rem; }
+
+a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
+
+/* abertura e contato: texto no centro, constelação em volta */
+.centro {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.centro .foto {
+    width: clamp(120px, 20vh, 180px);
+    height: auto;
+    aspect-ratio: 1;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+}
+
+.centro h1,
+.centro h2 {
+    font-weight: 700;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+}
+
+.centro p {
+    max-width: 34rem;
+    margin: .5rem 0 0;
+    font-size: 1.2rem;
+    color: var(--suave);
+    text-wrap: balance;
+}
+
+/* demais cenas: texto à esquerda, figura à direita */
+.cena { min-height: 190vh; }
+
+.painel {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: min(100%, 1320px);
+    margin: 0 auto;
+    padding: 6rem clamp(1.5rem, 5vw, 4rem) 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.painel > * { width: 100%; max-width: 32rem; }
+
+.painel h2 {
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    margin: 0 0 1rem;
+    text-wrap: balance;
+}
+
+.painel p { font-size: 1.125rem; line-height: 1.6; color: var(--suave); margin: 0 0 1rem; }
+.painel .secao { font-size: 1rem; font-weight: 600; color: var(--ambar); margin-bottom: .5rem; }
+
+.pontos { list-style: none; margin: .5rem 0 0; padding: 0; }
+.pontos li { padding: .65rem 0; border-top: 1px solid #ffffff26; color: var(--suave); }
+.pontos strong { color: var(--texto); font-weight: 600; margin-right: .35rem; }
+
+.tecs { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tecs li { border: 1px solid #ffffff4d; border-radius: 99px; padding: .4rem 1rem; font-weight: 500; }
+
+/* trajetória: a linha âmbar avança com a rolagem */
+.trajetoria { min-height: 420vh; }
+#hiper { min-height: 300vh; }
+
+.etapas { --avanco: 0; list-style: none; position: relative; margin: .5rem 0 0; padding: 0 0 0 1.75rem; }
+
+.etapas::before,
+.etapas::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: .6rem;
+    bottom: .6rem;
+    width: 2px;
+    background: #ffffff2e;
+}
+
+.etapas::after { background: var(--ambar); transform-origin: top; transform: scaleY(var(--avanco)); }
+.etapas li { padding: .4rem 0; }
+.etapas h3 { font-size: 1.25rem; font-weight: 600; margin: 0; color: #8f9bab; transition: color .3s; }
+.etapas .ativa h3 { color: var(--texto); }
+.etapas li > div { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s ease, opacity .3s; }
+.etapas li > div > p { overflow: hidden; margin: 0; }
+.etapas .ativa > div { grid-template-rows: 1fr; opacity: 1; }
+
+/* nomes dos grupos de tecnologia, posicionados pelo script */
+.rotulo {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    opacity: 0;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+    .painel { justify-content: flex-end; padding: 0 1.5rem 3svh; }
+    .painel > * { max-width: 36rem; margin-left: auto; margin-right: auto; }
+    .painel h2 { font-size: clamp(1.6rem, 6.4vw, 2.6rem); margin-bottom: .6rem; }
+    .painel p { font-size: 1.05rem; line-height: 1.5; margin-bottom: .6rem; }
+    .pontos li { padding: .35rem 0; font-size: .95rem; }
+    .tecs { gap: .35rem; margin-top: .75rem !important; }
+    .tecs li { padding: .25rem .6rem; font-size: .85rem; }
+    .etapas h3 { font-size: 1.1rem; }
+    .etapas li { padding: .25rem 0; }
+    .rotulo { font-size: .85rem; }
+}
+
+@media (max-width: 575.98px) {
+    [data-page-header] { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+    .centro p { font-size: 1.05rem; }
+}
+
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+    .cena, .trajetoria, #hiper { min-height: 100vh; }
+    .painel { position: static; }
+    .etapas h3 { color: var(--texto); }
+    .etapas li > div { grid-template-rows: 1fr; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cena, .trajetoria, #hiper { min-height: 130vh; }
+    .painel { position: static; }
+    .etapas { --avanco: 1; }
+    .etapas h3 { color: var(--texto); }
+    .etapas li > div { grid-template-rows: 1fr; opacity: 1; transition: none; }
+}
+
+/* celulares baixos: texto compacto para não encostar na figura */
+@media (max-aspect-ratio: 1/1) and (max-height: 740px) {
+    .painel p { font-size: .95rem; line-height: 1.4; }
+    .painel h2 { font-size: 1.5rem; }
+    .pontos { display: flex; gap: 1.25rem; }
+    .pontos li { font-size: 0; border: 0; }
+    .pontos strong { font-size: .95rem; margin: 0; }
+    .etapas h3 { font-size: 1rem; }
+    .etapas li { padding: .1rem 0; }
+}

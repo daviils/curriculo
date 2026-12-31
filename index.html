@@ -10,7 +10,7 @@
         content="David Luis Silva, Software Engineer, Desenvolvedor Freelancer, Freelancer Full Stack, Programador Freelancer, Desenvolvedor Web Freelancer, Freelancer .NET, Freelancer Angular, Freelancer Flutter, Portfólio, Currículo, Full Stack, .NET, Angular, Flutter, Tailwind, Bootstrap">
     <meta name="author" content="David Luis Silva">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0d1117">
+    <meta name="theme-color" content="#0b0f15">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:title" content="David Luis Silva | Software Engineer">
@@ -27,15 +27,16 @@
     <meta name="twitter:image" content="./assets/images/hero-meta.png">
     <title>David Luis Silva | Software Engineer</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
-    <link href="./assets/css/style.css" rel="stylesheet">
+    <link href="./assets/css/constelacao.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" rel="modulepreload">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 </head>
 
-<body class="min-h-screen bg-[linear-gradient(180deg,#090c10_0%,#0d1117_50%,#121821_100%)] text-ink">
-    <!-- todo: ao scrollar colocar bg white opacity com efeito de desfoque -->
+<body>
+    <canvas id="constelacao" aria-hidden="true"></canvas>
+
     <header class="position-fixed top-0 start-0 w-100 px-5 py-4" style="z-index: 1030;" data-page-header>
         <div class="d-flex align-items-center justify-content-between">
             <a href="#" class="text-decoration-none text-white fw-semibold fs-5">David Silva</a>
@@ -65,274 +66,126 @@
         </div>
     </header>
 
-    <style>
-        @media (max-width: 575.98px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero-description {
-                font-size: 1rem;
-            }
-
-            .hero .btn {
-                font-size: 1rem;
-                padding: 0.75rem 1.5rem !important;
-            }
-
-            [data-hero-floats] span {
-                width: 48px !important;
-                height: 48px !important;
-            }
-
-            [data-hero-floats] img {
-                width: 28px;
-                height: 28px;
-            }
-        }
-    </style>
-    <section
-        class="hero position-relative min-vh-100 d-flex align-items-center justify-content-center text-center px-4">
-        <div class="container position-relative" style="z-index: 1;">
-            <img src="./assets/images/me.png" alt="David Luis Silva"
-                class="hero-image rounded-circle object-fit-cover mb-4" width="180" height="180" data-hero-item>
-            <h1 class="display-4 fw-bold text-white mb-3" data-hero-item>David Luis Silva</h1>
-            <p class="hero-description lead text-white-50 mx-auto mb-0" data-hero-item>
-                Software Engineer focado em construir produtos digitais robustos, escaláveis e com ótima experiência de
-                uso.
-            </p>
+    <main>
+        <section class="centro" data-etapa="abertura">
+            <img src="./assets/images/me.webp" alt="David Luis Silva" class="foto" width="180" height="180" data-hero-item>
+            <h1 data-hero-item>David Luis Silva</h1>
+            <p data-hero-item>Software Engineer focado em construir produtos digitais robustos, escaláveis e com ótima
+                experiência de uso.</p>
             <a href="https://wa.me/5511969255516" target="_blank" rel="noreferrer"
-                class="btn btn-light btn-lg fw-semibold mt-4 px-5 py-3 d-inline-flex align-items-center gap-2"
-                data-hero-item>
-                Vamos conversar
-                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">open_in_new</span>
-            </a>
-        </div>
-        <div data-hero-floats>
-            <span data-float-number="1"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; top: 12%; left: 8%; cursor: pointer;"
-                onclick="window.open('https://angular.dev/', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/angular.svg" alt="" width="42" height="42">
-            </span>
-            <span data-float-number="2"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; top: 18%; left: 28%; cursor: pointer;"
-                onclick="window.open('https://flutter.dev/', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/flutter.svg" alt="" width="42" height="42">
-            </span>
-            <span data-float-number="3"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; top: 10%; right: 18%; cursor: pointer;"
-                onclick="window.open('https://tailwindcss.com/', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/tailwind.svg" alt="" width="42" height="42">
-            </span>
-            <span data-float-number="4"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; top: 32%; right: 7%; cursor: pointer;"
-                onclick="window.open('https://getbootstrap.com/', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/bootstrap.svg" alt="" width="42" height="42">
-            </span>
-            <span data-float-number="5"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; top: 44%; left: 14%; cursor: pointer;"
-                onclick="window.open('https://dotnet.microsoft.com/apps/aspnet', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/aspnet.svg" alt="" width="42" height="42">
-            </span>
-            <span data-float-number="6"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; top: 52%; right: 23%; cursor: pointer;"
-                onclick="window.open('https://graphql.org/', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/graphql.svg" alt="" width="42" height="42">
-            </span>
-            <span data-float-number="7"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; bottom: 24%; left: 5%; cursor: pointer;"
-                onclick="window.open('https://www.docker.com/', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/docker.svg" alt="" width="42" height="42">
-            </span>
-            <span data-float-number="8"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; bottom: 10%; left: 32%; cursor: pointer;"
-                onclick="window.open('https://www.linux.org/', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/linux.svg" alt="" width="42" height="42">
-            </span>
-            <span data-float-number="9"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; bottom: 12%; right: 34%; cursor: pointer;"
-                onclick="window.open('https://git-scm.com/', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/git.svg" alt="" width="42" height="42">
-            </span>
-            <span data-float-number="10"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; bottom: 20%; right: 9%; cursor: pointer;"
-                onclick="window.open('https://gulpjs.com/', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/gulp.svg" alt="" width="42" height="42">
-            </span>
-            <span data-float-number="11"
-                class="position-absolute rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold text-dark"
-                style="width: 75px; height: 75px; top: 10%; left: 48%; cursor: pointer;"
-                onclick="window.open('https://openai.com/', '_blank')" aria-hidden="true">
-                <img src="./assets/images/skill/generative-ai.svg" alt="" width="42" height="42">
-            </span>
+                class="btn btn-light btn-lg fw-semibold mt-4 px-5 py-3" data-hero-item>Vamos conversar</a>
+        </section>
 
-        </div>
-    </section>
-
-    <section id="sobre" class="py-5 px-4">
-        <div class="container py-5" data-reveal>
-            <div class="row align-items-center g-5">
-                <div class="col-lg-12">
-                    <p class="text-white-50 text-uppercase fw-semibold mb-2">Sobre</p>
-                    <h2 class="display-6 fw-bold text-white mb-0">Engenharia com foco em produto,<br>clareza e
-                        resultado.
-                    </h2>
-                </div>
-                <div class="col-lg-12">
-                    <p class="lead text-white-50 mb-4">
-                        Profissional com 6 anos de experiência em desenvolvimento web e mobile utilizando Angular e
-                        Flutter. Experiência com Tailwind CSS, Bootstrap, ASP.NET, NestJS e GraphQL, além de
-                        conhecimentos em Docker, Linux e ferramentas de IA aplicadas ao desenvolvimento e automação de
-                        tarefas.
-                    </p>
-                    <div class="row g-3">
-                        <div class="col-sm-4">
-                            <div class="border border-secondary rounded-3 p-4 h-100">
-                                <span class="material-symbols-outlined text-white mb-3" aria-hidden="true">code</span>
-                                <h3 class="h6 text-white mb-2">Full Stack</h3>
-                                <p class="text-white-50 small mb-0">Backends sólidos e frontends responsivos.</p>
-                            </div>
-                        </div>
-                        <div class="col-sm-4">
-                            <div class="border border-secondary rounded-3 p-4 h-100">
-                                <span class="material-symbols-outlined text-white mb-3" aria-hidden="true">hub</span>
-                                <h3 class="h6 text-white mb-2">Integrações</h3>
-                                <p class="text-white-50 small mb-0">APIs, automações e fluxos conectados.</p>
-                            </div>
-                        </div>
-                        <div class="col-sm-4">
-                            <div class="border border-secondary rounded-3 p-4 h-100">
-                                <span class="material-symbols-outlined text-white mb-3"
-                                    aria-hidden="true">rocket_launch</span>
-                                <h3 class="h6 text-white mb-2">Entrega</h3>
-                                <p class="text-white-50 small mb-0">Código limpo, pragmático e pronto para evoluir.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <section id="sobre" class="cena" data-etapa="sobre">
+            <div class="painel">
+                <p class="secao">Sobre</p>
+                <h2>Engenharia com foco em produto, clareza e resultado.</h2>
+                <p>6 anos de experiência em web e mobile com Angular e Flutter, com apoio de ferramentas de IA no
+                    desenvolvimento e na automação.</p>
+                <ul class="pontos">
+                    <li><strong>Full Stack</strong> Backends sólidos e frontends responsivos.</li>
+                    <li><strong>Integrações</strong> APIs, automações e fluxos conectados.</li>
+                    <li><strong>Entrega</strong> Código limpo, pragmático e pronto para evoluir.</li>
+                </ul>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="experiencia" class="py-5 px-4">
-        <div class="container py-5" data-reveal>
-            <div class="row g-5">
-                <div class="col-lg-12">
-                    <p class="text-white-50 text-uppercase fw-semibold mb-2">Experiência</p>
-                    <h2 class="display-6 fw-bold text-white mb-4">Duka Digital, Jundiaí</h2>
-                    <p class="lead text-white-50 mb-4">
-                        Durante minha trajetória na empresa, tive a oportunidade de participar ativamente da construção
-                        e evolução de diferentes projetos web e mobile, contribuindo desde as etapas iniciais de
-                        arquitetura até a publicação final das aplicações nas lojas.
-                    </p>
-                    <p class="lead text-white-50 mb-4">
-                        Atuei na definição de tecnologias, estruturação de projetos e estabelecimento de boas práticas
-                        de desenvolvimento, ajudando a criar bases sólidas para aplicações escaláveis e de fácil
-                        manutenção. Também participei da pesquisa e avaliação de novas tecnologias, frameworks e
-                        ferramentas, buscando constantemente alternativas que trouxessem mais produtividade, qualidade e
-                        modernização aos produtos da empresa.
-                    </p>
-                    <p class="lead text-white-50 mb-4">
-                        Além da parte técnica, tive um papel de apoio no time, auxiliando desenvolvedores menos
-                        experientes por meio de revisões de código, resolução de problemas e compartilhamento de
-                        conhecimento no dia a dia. Essa troca de experiências contribuiu para fortalecer o trabalho em
-                        equipe e acelerar o desenvolvimento dos projetos.
-                    </p>
-                    <p class="lead text-white-50 mb-4">
-                        Outro ponto importante da minha experiência foi o gerenciamento de builds e publicações de
-                        aplicativos Android e iOS, incluindo configurações, geração de versões e processos de envio para
-                        Google Play e App Store, garantindo que as aplicações fossem entregues de forma estável e
-                        organizada.
-                    </p>
-                    <p class="lead text-white-50 mb-4">
-                        Nos últimos projetos, também comecei a utilizar ferramentas baseadas em inteligência artificial
-                        como apoio ao desenvolvimento, automação de tarefas e aumento de produtividade, explorando novas
-                        formas de acelerar entregas e otimizar processos dentro do fluxo de trabalho.
-                    </p>
-                </div>
-                <div class="col-lg-12">
-                    <div class="w-100 overflow-hidden rounded-3" style="aspect-ratio: 16 / 9;">
-                        <img class="w-100 h-100 object-fit-cover" src="./assets/images/image.png" alt="Duka Digital">
-                    </div>
-                </div>
+        <section id="hiper" class="cena trajetoria" data-etapa="hiper">
+            <div class="painel">
+                <p class="secao">Experiência</p>
+                <h2>Grupo Hiper Saúde, Vila Olímpia</h2>
+                <p>Desenvolvedor Frontend Sênior, desde setembro de 2026.</p>
+                <p>Desenvolvimento de um sistema para os licenciados que analisa, em produtos farmacêuticos:</p>
+                <ol class="etapas">
+                    <li class="ativa"><h3>Compra</h3></li>
+                    <li><h3>Venda</h3></li>
+                    <li><h3>Estoque</h3></li>
+                </ol>
+                <ul class="tecs mt-4"><li>React</li><li>Next.js</li><li>Cloudflare</li><li>Claude Code</li></ul>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- <section id="habilidades" class="py-5 px-4">
-        <div class="container py-5" data-reveal>
-            <div class="row g-5">
-                <div class="col-lg-12">
-                    <p class="text-white-50 text-uppercase fw-semibold mb-4">Habilidades</p>
-                    <div class="d-flex flex-wrap gap-3">
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">Angular</span>
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">Tailwind
-                            CSS</span>
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">Bootstrap</span>
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">Flutter</span>
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">ASP.NET</span>
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">GraphQL</span>
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">Docker</span>
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">Linux</span>
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">Git</span>
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">Gulp</span>
-                        <span data-skill-tag
-                            class="badge rounded-pill border border-secondary bg-transparent text-white fw-semibold px-4 py-3">IA
-                            Generativa</span>
-                    </div>
-                </div>
-
+        <section id="experiencia" class="cena trajetoria" data-etapa="experiencia">
+            <div class="painel">
+                <p class="secao">Experiência</p>
+                <h2>Duka Digital, Jundiaí</h2>
+                <p>Software Engineer, de outubro de 2019 a maio de 2026.</p>
+                <ol class="etapas">
+                    <li class="ativa">
+                        <h3>Arquitetura</h3>
+                        <div><p>Construção e evolução de projetos web e mobile, da arquitetura inicial à publicação nas lojas.</p></div>
+                    </li>
+                    <li>
+                        <h3>Tecnologia</h3>
+                        <div><p>Pesquisa e avaliação de frameworks e ferramentas para modernizar os produtos da empresa.</p></div>
+                    </li>
+                    <li>
+                        <h3>Time</h3>
+                        <div><p>Revisões de código, resolução de problemas e apoio a desenvolvedores menos experientes.</p></div>
+                    </li>
+                    <li>
+                        <h3>Publicação</h3>
+                        <div><p>Builds, versões e envio de aplicativos Android e iOS para Google Play e App Store.</p></div>
+                    </li>
+                    <li>
+                        <h3>Inteligência artificial</h3>
+                        <div><p>Ferramentas de IA para acelerar entregas e automatizar tarefas do dia a dia.</p></div>
+                    </li>
+                </ol>
             </div>
-        </div>
-    </section> -->
+        </section>
 
-    <section id="formacao" class="py-5 px-4">
-        <div class="container py-5" data-reveal>
-            <div class="row g-5">
-                <div class="col-lg-12">
-                    <p class="text-white-50 text-uppercase fw-semibold mb-2">Formação</p>
-                    <h2 class="display-6 fw-bold text-white mb-4">
-                        UNIP - Universidade Paulista, Jundiaí
-                    </h2>
-                    <p class="lead text-white-50 mb-4">
-                        Bacharelado em Ciência da Computação<br>
-                        2015 - 2019
-                    </p>
-                </div>
-
+        <!-- projetos ocultos por enquanto: descomente para voltar, a constelação se ajusta sozinha
+        <section id="projetos" class="cena" data-etapa="bottles">
+            <div class="painel">
+                <p class="secao">Projetos</p>
+                <h2>Bottles</h2>
+                <p>Plataforma de leilão.</p>
+                <ul class="tecs"><li>Flutter</li><li>NestJS</li><li>GraphQL</li></ul>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section class="cena" data-etapa="conta-use">
+            <div class="painel">
+                <p class="secao">Projetos</p>
+                <h2>Conta Use</h2>
+                <p>Aplicação bancária.</p>
+                <ul class="tecs"><li>Flutter</li></ul>
+            </div>
+        </section>
+        -->
+
+        <section id="formacao" class="cena" data-etapa="formacao">
+            <div class="painel">
+                <p class="secao">Formação</p>
+                <h2>UNIP - Universidade Paulista, Jundiaí</h2>
+                <p>Bacharelado em Ciência da Computação<br>2015 - 2019</p>
+            </div>
+        </section>
+
+        <section id="contato" class="centro" data-etapa="contato">
+            <h2>Vamos conversar</h2>
+            <p>Vamos trocar uma ideia sobre desenvolvimento web, mobile e engenharia de software.</p>
+            <a href="https://wa.me/5511969255516" target="_blank" rel="noreferrer"
+                class="btn btn-light btn-lg fw-semibold mt-4 px-5 py-3">Chamar no WhatsApp</a>
+        </section>
+    </main>
+
+    <div aria-hidden="true">
+        <span class="rotulo">Frontend</span>
+        <span class="rotulo">Mobile</span>
+        <span class="rotulo">Backend</span>
+        <span class="rotulo">Infra e ferramentas</span>
+    </div>
 
     <footer class="py-4 px-4">
         <div
-            class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-white-50">
-            <p class="mb-0">Disponível para oportunidades em desenvolvimento web, mobile e engenharia de software.</p>
+            class="container d-flex flex-column flex-md-row justify-content-center text-white-50">
             <p class="mb-0">&copy; 2026 David. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <script src="./assets/script/script.js"></script>
+    <script src="./assets/script/constelacao.js"></script>
 </body>
 
 </html>
