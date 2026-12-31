@@ -6,6 +6,24 @@ const suave = (t) => t * t * (3 - 2 * t);
 // a rolagem escreve aqui; a cena 3D só lê
 const rolagem = { etapa: 0, trajetoria: { hiper: 0, experiencia: 0 } };
 
+// galeria dos cases: o HTML (CSS 3D) e as estrelas usam a mesma câmera e as mesmas medidas
+const CAMERA = { dist: 10, meiaAltura: Math.tan((20 * Math.PI) / 180) * 10 };
+const galeria = { ativa: false, alvo: 0, pos: 0, total: 0, u: 1, passo: 1, w: 1, h: 1 };
+function medirGaleria() {
+  const tela = document.getElementById("constelacao");
+  const lp = tela?.clientWidth || innerWidth, ap = tela?.clientHeight || innerHeight;
+  const H = CAMERA.meiaAltura, W = (H * lp) / ap, retrato = lp <= ap;
+  galeria.u = ap / (2 * H); // pixels por unidade da cena
+  galeria.w = retrato ? Math.min(W * 1.66, H * 1.3) : Math.min(W * 1.2, H * 1.9);
+  galeria.h = H * 1.08;
+  galeria.passo = galeria.w * (retrato ? 1.12 : 1.14);
+}
+// d: distância até o centro, em peças; as vizinhas recuam e se viram para quem olha
+const poseQuadro = (d) => {
+  const c = limitar(d, -1.5, 1.5);
+  return { x: d * galeria.passo, z: -Math.abs(c) * 1.1, ry: -c * 0.45 };
+};
+
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   animarPagina();
@@ -18,6 +36,17 @@ iniciarConstelacao().catch((erro) => {
 });
 
 function animarPagina() {
+  passearPelosCases();
+
+  // ao girar o celular ou redimensionar, as seções mudam de altura: recalcula os pontos da rolagem
+  let largura = innerWidth, espera;
+  window.addEventListener("resize", () => {
+    if (innerWidth === largura) return; // barra do navegador móvel só muda a altura
+    largura = innerWidth;
+    clearTimeout(espera);
+    espera = setTimeout(() => ScrollTrigger.refresh(), 300);
+  });
+
   // cada seção que entra avança a constelação em uma etapa
   const progressos = [];
   const somar = () => (rolagem.etapa = progressos.reduce((n, p) => n + p.progress, 0));
@@ -30,6 +59,12 @@ function animarPagina() {
       onUpdate: somar,
       onRefresh: somar
     }));
+  });
+
+  // o cabeçalho não tem fundo: o conteúdo esmaece antes de passar por baixo dele
+  gsap.utils.toArray(".centro, .painel, .galeria").forEach((bloco) => {
+    const esmaecer = () => bloco.style.setProperty("--topo", `${-Math.round(bloco.getBoundingClientRect().top)}px`);
+    ScrollTrigger.create({ trigger: bloco.closest("section"), start: "top bottom", end: "bottom top", onUpdate: esmaecer, onRefresh: esmaecer });
   });
 
   // em cada experiência, a rolagem percorre as etapas da lista
@@ -49,8 +84,6 @@ function animarPagina() {
   if (semMovimento) return;
 
   gsap.to("[data-page-header]", {
-    backgroundColor: "rgba(9, 12, 16, 0.72)",
-    backdropFilter: "blur(16px)",
     paddingTop: "1rem",
     paddingBottom: "1rem",
     duration: 0.3,
@@ -72,17 +105,78 @@ function animarPagina() {
   });
 }
 
+function passearPelosCases() {
+  const secao = document.getElementById("cases");
+  if (!secao) return;
+  const pecas = [...secao.querySelectorAll(".peca")], palco = secao.querySelector(".galeria"), percurso = secao.querySelector(".percurso");
+  galeria.total = pecas.length;
+
+  function posicionar() {
+    // cada peça segura um pouco no centro antes de dar lugar à próxima
+    const i = Math.floor(galeria.alvo), f = galeria.alvo - i;
+    galeria.pos = i + misturar(f, suave(suave(f)), 0.7);
+    const avanco = galeria.alvo / (pecas.length - 1);
+    palco.style.setProperty("--avanco", avanco);
+    percurso.style.opacity = limitar(Math.min(avanco, 1 - avanco) * 25); // some ao entrar e sair
+    pecas.forEach((peca, k) => {
+      const d = k - galeria.pos, { x, z, ry } = poseQuadro(d), u = galeria.u;
+      peca.style.transform = `translate(-50%, -50%) translate3d(${x * u}px, 0, ${z * u}px) rotateY(${ry}rad)`;
+      peca.style.opacity = suave(limitar(1.2 - Math.abs(d) * 2.4)); // um case por vez: some no meio do caminho
+    });
+  }
+  function medir() {
+    medirGaleria();
+    palco.style.perspective = `${CAMERA.dist * galeria.u}px`;
+    pecas.forEach((peca) => {
+      peca.style.width = `${galeria.w * galeria.u}px`;
+      peca.style.height = `${galeria.h * galeria.u}px`;
+    });
+    posicionar();
+  }
+
+  // sem movimento ou em celular deitado fica a grade simples
+  gsap.matchMedia().add(
+    "(prefers-reduced-motion: no-preference) and (min-height: 561px), (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1)",
+    () => {
+      secao.classList.add("passeio");
+      galeria.ativa = true;
+      medir();
+      window.addEventListener("resize", medir);
+      gsap.fromTo(galeria, { alvo: 0 }, {
+        alvo: pecas.length - 1,
+        ease: "none",
+        onUpdate: posicionar,
+        scrollTrigger: {
+          trigger: secao,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.5,
+          // quem para no meio da troca é levado até um case, para o palco nunca ficar vazio
+          snap: { snapTo: 1 / (pecas.length - 1), inertia: false, delay: 0.12, duration: { min: 0.25, max: 0.6 }, ease: "power2.inOut" }
+        }
+      });
+      return () => {
+        window.removeEventListener("resize", medir);
+        secao.classList.remove("passeio");
+        galeria.ativa = false;
+        [palco, percurso, ...pecas].forEach((el) => el.removeAttribute("style"));
+        ScrollTrigger.update();
+      };
+    }
+  );
+}
+
 async function iniciarConstelacao() {
   const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js");
   const canvas = document.getElementById("constelacao");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setClearColor(0x0b0f15); // mesmo tom de --fundo; opaco para o brilho aditivo somar certo
   const cena = new THREE.Scene();
-  const DIST = 10;
+  const DIST = CAMERA.dist;
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
   camera.position.z = DIST;
   // todas as figuras existentes; a página usa só as das seções presentes no HTML
-  const FIGURAS = ["abertura", "sobre", "experiencia", "bottles", "conta-use", "formacao", "contato", "hiper"];
+  const FIGURAS = ["abertura", "sobre", "experiencia", "bottles", "conta-use", "formacao", "contato", "hiper", "cases"];
   const ordem = [...document.querySelectorAll("[data-etapa]")].map((s) => FIGURAS.indexOf(s.dataset.etapa));
   const TAU = Math.PI * 2;
 
@@ -258,7 +352,9 @@ async function iniciarConstelacao() {
       const [x, y, marca] = lista[Math.floor(sorte() * lista.length)];
       // a moldura tem espessura; o nome fica na face da frente
       return [x, y, daMoldura ? (Math.floor(sorte() * 3) - 1) * 0.07 : 0.07, 0, marca];
-    }
+    },
+    // galeria dos cases: recalculada a cada quadro por montarGaleria(t)
+    () => [0, 0, 0, 0]
   ];
   geradores.forEach((gerar, e) => {
     for (let i = 0; i < N; i++) {
@@ -267,6 +363,55 @@ async function iniciarConstelacao() {
       if (e === HIPER) marcaHiper[i] = marca;
     }
   });
+
+  // galeria: estrelas soltas em volta de 4 peças e um trecho de chão, que se repetem conforme o passeio avança
+  const CASES = FIGURAS.indexOf("cases"), VAOS = 4;
+  const daPeca = new Uint8Array(N), local = new Float32Array(N * 4), chao = new Float32Array(N * 3);
+  // contorno arredondado e aberto: 1 passa rente ao texto, valores maiores se afastam
+  const emVolta = (a, r) => {
+    const c = Math.cos(a), n = Math.sin(a), k = r / (c ** 4 + n ** 4) ** 0.25;
+    return [c * k * 0.52, n * k * 0.54];
+  };
+  // cada peça tem seus próprios agrupamentos, em pontos e tamanhos irregulares
+  const grupos = Array.from({ length: VAOS }, () => Array.from({ length: 11 }, () => [sorte() * TAU, 1.02 + sorte() * 0.38, 0.03 + sorte() * 0.1, tremer(0.9)]));
+  const sino = () => (sorte() + sorte() + sorte() - 1.5) * 1.3;
+  for (let i = 0; i < N; i++) {
+    daPeca[i] = sorte() < 0.6 ? 1 : 0;
+    const vaga = Math.floor(sorte() * VAOS);
+    if (sorte() < 0.55) {
+      const [a, r, abre, z] = grupos[vaga][Math.floor(sorte() * 11)], [x, y] = emVolta(a, r);
+      local.set([x + sino() * abre, y + sino() * abre * 1.2, z + sino() * 0.3, vaga], i * 4);
+    } else {
+      const [x, y] = emVolta(sorte() * TAU, 1 + sorte() ** 1.6 * 0.6);
+      local.set([x, y, tremer(1.3), vaga], i * 4);
+    }
+    chao.set([sorte(), 4 - sorte() * 11, sorte() ** 3 * 0.5], i * 3);
+  }
+  const yChao = -CAMERA.meiaAltura * 0.74;
+  const volta = (v, n) => ((v % n) + n) % n;
+  function montarGaleria(t) {
+    const g = formas[CASES], { pos, passo, w, h, total, ativa } = galeria;
+    for (let i = 0; i < N; i++) {
+      const q = i * 4;
+      if (daPeca[i] && ativa) {
+        // vaga mais próxima do centro entre as que esta estrela pode ocupar
+        const d = volta(local[q + 3] - pos + VAOS / 2, VAOS) - VAOS / 2, k = Math.round(pos + d);
+        if (k >= 1 && k < total) {
+          const p = poseQuadro(d), lx = local[q] * w, lz = local[q + 2];
+          const c = Math.cos(p.ry), n = Math.sin(p.ry);
+          g[q] = p.x + lx * c + lz * n;
+          g[q + 1] = local[q + 1] * h + Math.sin(t * 0.5 + atraso[i] * TAU) * 0.05; // flutua de leve
+          g[q + 2] = p.z + lz * c - lx * n;
+          g[q + 3] = suave(limitar(1.25 - Math.abs(d) * 1.8)) * (atraso[i] < 0.6 ? 1 : 0.15);
+          continue;
+        }
+      }
+      g[q] = (volta(chao[i * 3] * VAOS - pos + VAOS / 2, VAOS) - VAOS / 2) * passo;
+      g[q + 1] = yChao + chao[i * 3 + 2];
+      g[q + 2] = chao[i * 3 + 1];
+      g[q + 3] = 0;
+    }
+  }
 
   const posicoes = new Float32Array(N * 3), ambares = new Float32Array(N), marcas = new Float32Array(N), tamanhos = new Float32Array(N);
   const atraso = new Float32Array(N), desvio = new Float32Array(N * 3);
@@ -359,7 +504,9 @@ async function iniciarConstelacao() {
     ["linux", 3, "https://www.linux.org/"],
     ["docker", 3, "https://www.docker.com/"],
     ["aspnet", 2, "https://dotnet.microsoft.com/apps/aspnet"],
-    ["claude-code", 3, "https://claude.com/claude-code"]
+    ["claude-code", 3, "https://claude.com/claude-code"],
+    ["api-python", 2, "https://www.python.org/"],
+    ["firebase", 2, "https://firebase.google.com/"]
   ];
   const porGrupo = [0, 1, 2, 3].map((g) => TECS.map((t, i) => (t[1] === g ? i : -1)).filter((i) => i >= 0));
   const icones = TECS.map(([nome, grupo, url], i) => {
@@ -381,6 +528,26 @@ async function iniciarConstelacao() {
     sprite.renderOrder = 3;
     cena.add(sprite);
     return { nome, grupo, url, i, sprite, vaga: porGrupo[grupo].indexOf(i), total: porGrupo[grupo].length, escala: 1 };
+  });
+
+  // um foco de luz sobre cada peça da galeria
+  const cFoco = document.createElement("canvas");
+  cFoco.width = cFoco.height = 256;
+  const xFoco = cFoco.getContext("2d"), pxFoco = xFoco.createImageData(256, 256);
+  for (let i = 0; i < 256 * 256; i++) {
+    // facho que abre de cima para baixo e termina em uma poça de luz no chão
+    const x = ((i % 256) / 255) * 2 - 1, y = Math.floor(i / 256) / 255;
+    const facho = Math.exp(-((x / (0.1 + y * 0.42)) ** 2) * 1.6) * (0.34 - y * 0.2) * limitar((0.93 - y) * 8) * limitar(y * 9);
+    const poca = Math.exp(-((x / 0.5) ** 2) - ((y - 0.9) / 0.035) ** 2) * 0.3;
+    pxFoco.data.set([176, 200, 235, limitar((facho + poca) * limitar((1 - Math.abs(x)) * 5)) * 255], i * 4);
+  }
+  xFoco.putImageData(pxFoco, 0, 0);
+  const mapaFoco = new THREE.CanvasTexture(cFoco);
+  mapaFoco.colorSpace = THREE.SRGBColorSpace;
+  const focos = [-1, 0, 1].map(() => {
+    const luz = new THREE.Sprite(new THREE.SpriteMaterial({ map: mapaFoco, blending: THREE.AdditiveBlending, depthTest: false, transparent: true }));
+    cena.add(luz);
+    return luz;
   });
 
   // ---------- enquadramento ----------
@@ -425,6 +592,7 @@ async function iniciarConstelacao() {
       case 4: return { x, y, s, ry: vai * 0.5 - 0.35 + mx, rx: 0.16, b: 0.95 };
       case 5: return { x, y, s: s * 0.95, ry: vai * 0.4 - 0.3 + mx, rx: 0.42, b: 0.85 };
       case HIPER: return { x, y, s: retrato ? W * 0.8 : s, ry: vai * 0.32 + mx * 0.7, rx: 0.08, b: 1.1 };
+      case CASES: return { x: 0, y: alturaGaleria, s: 1, ry: 0, rx: 0, b: galeria.ativa ? 1 : 0.25 }; // na grade, o texto passa sobre as estrelas
       default: return { x: 0, y: 0, s: Math.max(W * 0.95, H * 1.1), ry: -t * 0.04, rx: 1.0, b: 0.8 };
     }
   }
@@ -436,8 +604,8 @@ async function iniciarConstelacao() {
   const trig = (p) => Object.assign(p, { cy: Math.cos(p.ry), sy: Math.sin(p.ry), cx: Math.cos(p.rx), sx: Math.sin(p.rx) });
 
   // posições soltas dos ícones em volta do texto, na ordem de TECS (-1 a 1 da tela)
-  const SOLTOS = [[-0.8, 0.64], [-0.4, 0.46], [0.05, 0.7], [0.5, 0.66], [0.85, 0.3], [0.58, -0.05], [0.79, -0.52], [0.27, -0.7], [-0.3, -0.76], [-0.85, -0.44], [-0.62, 0.04], [0.46, -0.4]];
-  const SOLTOS_ESTREITO = [[-0.6, 0.68], [-0.8, 0.3], [0.1, 0.65], [0.74, 0.6], [0.82, 0.25], [0.84, -0.64], [-0.42, -0.77], [0, -0.62], [-0.98, -0.12], [-0.84, -0.59], [0.98, -0.2], [0.42, -0.79]];
+  const SOLTOS = [[-0.8, 0.64], [-0.4, 0.46], [0.05, 0.7], [0.5, 0.66], [0.85, 0.3], [0.58, -0.05], [0.79, -0.52], [0.27, -0.7], [-0.3, -0.76], [-0.85, -0.44], [-0.62, 0.04], [0.46, -0.4], [-0.55, -0.45], [-0.9, 0.2]];
+  const SOLTOS_ESTREITO = [[-0.6, 0.68], [-0.8, 0.3], [0.1, 0.65], [0.74, 0.6], [0.82, 0.25], [0.84, -0.64], [-0.42, -0.77], [0, -0.62], [-0.98, -0.12], [-0.84, -0.59], [0.98, -0.2], [0.42, -0.79], [-0.22, 0.74], [0, -0.86]];
 
   // onde cada ícone fica em cada etapa: [x, y, z, tamanho, opacidade]
   function lugar(ic, e, t) {
@@ -479,6 +647,9 @@ async function iniciarConstelacao() {
   const relogio = new THREE.Clock();
   let t = 0;
 
+  const palco = document.querySelector(".galeria");
+  let alturaGaleria = 0;
+
   function quadro() {
     const dt = Math.min(relogio.getDelta(), 0.05);
     if (!semMovimento) t += dt;
@@ -490,6 +661,13 @@ async function iniciarConstelacao() {
     const passo = Math.min(ordem.length - 2, Math.floor(etapa)), f = limitar(etapa - passo);
     const e0 = ordem[passo], e1 = ordem[passo + 1];
     const peso = (e) => limitar(1 - Math.abs(etapa - ordem.indexOf(e)));
+    if (e0 === CASES || e1 === CASES) {
+      // acompanha o palco enquanto ele entra e sai da tela
+      const caixa = palco.getBoundingClientRect();
+      alturaGaleria = galeria.ativa ? (alturaPx / 2 - caixa.top - caixa.height / 2) / galeria.u : 0;
+      if (!galeria.ativa) medirGaleria();
+      montarGaleria(t);
+    }
     const A = trig(pose(e0, t)), B = trig(pose(e1, t)), fa = formas[e0], fb = formas[e1];
 
     for (let i = 0; i < N; i++) {
@@ -540,6 +718,17 @@ async function iniciarConstelacao() {
       ic.sprite.material.opacity = v[4];
       ic.sprite.visible = v[4] > 0.01;
     }
+
+    const naGaleria = galeria.ativa ? suave(limitar(peso(CASES) * 2 - 1)) : 0;
+    focos.forEach((luz, i) => {
+      const k = Math.round(galeria.pos) + i - 1, d = k - galeria.pos, p = poseQuadro(d);
+      // de cima da tela até o chão, que fica a 90% da altura da imagem
+      const topo = CAMERA.meiaAltura * 1.12, alt = (topo - yChao) / 0.9;
+      luz.position.set(p.x, alturaGaleria + topo - alt / 2, p.z - 0.6);
+      luz.scale.set(galeria.w * 2, alt, 1);
+      luz.material.opacity = k >= 0 && k < galeria.total ? naGaleria * suave(limitar(1.1 - Math.abs(d) * 1.4)) : 0;
+      luz.visible = luz.material.opacity > 0.01;
+    });
 
     const visivel = limitar(peso(1) * 4 - 3);
     rotulos.forEach((r, i) => {
