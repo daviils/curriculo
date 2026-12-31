@@ -133,6 +133,9 @@ a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
 }
 
 .etapas::after { background: var(--ambar); transform-origin: top; transform: scaleY(var(--avanco)); }
+/* Hiper Saúde: vermelho e azul do logo; no texto, um azul mais claro para dar leitura no fundo escuro */
+#hiper .secao { color: #4da3f5; }
+#hiper .etapas::after { background: linear-gradient(#f40000, #0070d2); }
 .etapas li { padding: .4rem 0; }
 .etapas h3 { font-size: 1.25rem; font-weight: 600; margin: 0; color: #8f9bab; transition: color .3s; }
 .etapas .ativa h3 { color: var(--texto); }

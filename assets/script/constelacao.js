@@ -328,23 +328,27 @@ async function iniciarConstelacao() {
   const GRUPOS = [[-0.52, 0.52], [0.52, 0.52], [-0.52, -0.42], [0.52, -0.42]];
   const N = window.innerWidth < 700 ? 2200 : 3400;
   const formas = Array.from({ length: FIGURAS.length }, () => new Float32Array(N * 4));
-  const HIPER = FIGURAS.indexOf("hiper"), marcaHiper = new Float32Array(N);
+  const HIPER = FIGURAS.indexOf("hiper");
+  // cenas gerais: os destaques se dividem entre o âmbar da Duka e o azul e o vermelho da Hiper Saúde
+  const MISTAS = ["abertura", "sobre", "contato", "cases"].map((nome) => FIGURAS.indexOf(nome));
+  const marcaMista = (i) => [0, 1, -1][i % 3];
+  const marcasDe = Array.from({ length: FIGURAS.length }, () => new Float32Array(N));
   const geradores = [
     () => {
       const y = sorte() * 2 - 1, a = sorte() * TAU, c = Math.sqrt(1 - y * y), r = 0.85 + sorte() * 0.75;
-      return [Math.cos(a) * c * r, y * r * 0.8, Math.sin(a) * c * r * 0.5, sorte() < 0.06 ? 1 : 0];
+      return [Math.cos(a) * c * r, y * r * 0.8, Math.sin(a) * c * r * 0.5, sorte() < 0.18 ? 1 : 0];
     },
     () => {
       const [cx, cy] = GRUPOS[Math.floor(sorte() * 4)];
       const a = sorte() * TAU, r = sorte() < 0.6 ? 0.4 + tremer(0.012) : 0.4 + sorte() * 0.14;
-      return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, tremer(0.12), sorte() < 0.1 ? 1 : 0];
+      return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, tremer(0.12), sorte() < 0.24 ? 1 : 0];
     },
     lampada, garrafa, cartao, capelo,
     () => {
       // galáxia com o centro livre para o texto
       const r = 0.62 + Math.pow(sorte(), 1.6) * 0.9, braco = Math.floor(sorte() * 3);
       const a = (braco / 3) * TAU + r * 3.4 + tremer(0.45);
-      return [Math.cos(a) * r, tremer(0.05), Math.sin(a) * r, sorte() < 0.16 ? 1 : 0];
+      return [Math.cos(a) * r, tremer(0.05), Math.sin(a) * r, sorte() < 0.3 ? 1 : 0];
     },
     () => {
       if (!logo) return geradores[0]();
@@ -360,7 +364,7 @@ async function iniciarConstelacao() {
     for (let i = 0; i < N; i++) {
       const [x, y, z, ambar, marca = 0] = gerar();
       formas[e].set([x, y, z, ambar], i * 4);
-      if (e === HIPER) marcaHiper[i] = marca;
+      marcasDe[e][i] = MISTAS.includes(e) ? ambar * marcaMista(i) : marca;
     }
   });
 
@@ -403,13 +407,14 @@ async function iniciarConstelacao() {
           g[q + 1] = local[q + 1] * h + Math.sin(t * 0.5 + atraso[i] * TAU) * 0.05; // flutua de leve
           g[q + 2] = p.z + lz * c - lx * n;
           g[q + 3] = suave(limitar(1.25 - Math.abs(d) * 1.8)) * (atraso[i] < 0.6 ? 1 : 0.15);
+          marcasDe[CASES][i] = g[q + 3] * marcaMista(i);
           continue;
         }
       }
       g[q] = (volta(chao[i * 3] * VAOS - pos + VAOS / 2, VAOS) - VAOS / 2) * passo;
       g[q + 1] = yChao + chao[i * 3 + 2];
       g[q + 2] = chao[i * 3 + 1];
-      g[q + 3] = 0;
+      g[q + 3] = marcasDe[CASES][i] = 0;
     }
   }
 
@@ -668,7 +673,7 @@ async function iniciarConstelacao() {
       if (!galeria.ativa) medirGaleria();
       montarGaleria(t);
     }
-    const A = trig(pose(e0, t)), B = trig(pose(e1, t)), fa = formas[e0], fb = formas[e1];
+    const A = trig(pose(e0, t)), B = trig(pose(e1, t)), fa = formas[e0], fb = formas[e1], ma = marcasDe[e0], mb = marcasDe[e1];
 
     for (let i = 0; i < N; i++) {
       const k = suave(limitar(f * 1.5 - atraso[i] * 0.5)), q = i * 4, j = i * 3;
@@ -686,7 +691,7 @@ async function iniciarConstelacao() {
       posicoes[j + 1] = misturar(ay, by, k) + desvio[j + 1] * solto;
       posicoes[j + 2] = misturar(az, bz, k) + desvio[j + 2] * solto;
       ambares[i] = misturar(fa[q + 3], fb[q + 3], k);
-      marcas[i] = e0 === HIPER ? marcaHiper[i] * (1 - k) : e1 === HIPER ? marcaHiper[i] * k : 0;
+      marcas[i] = misturar(ma[i], mb[i], k);
     }
     geometria.attributes.marca.needsUpdate = geometria.attributes.position.needsUpdate = geometria.attributes.ambar.needsUpdate = true;
 
