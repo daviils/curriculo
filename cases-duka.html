@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Projetos que David Luis Silva ajudou a construir na Duka Digital.">
+    <meta name="keywords"
+        content="David Luis Silva, Software Engineer, Desenvolvedor Freelancer, Freelancer Full Stack, Programador Freelancer, Desenvolvedor Web Freelancer, Freelancer .NET, Freelancer Angular, Freelancer Flutter, Portfólio, Currículo, Full Stack, .NET, Angular, Flutter, Tailwind, Bootstrap">
+    <meta name="author" content="David Luis Silva">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b0f15">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Projetos na Duka Digital | David Luis Silva">
+    <meta property="og:description"
+        content="Projetos que David Luis Silva ajudou a construir na Duka Digital.">
+    <meta property="og:image" content="./assets/images/hero-meta.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Projetos na Duka Digital | David Luis Silva">
+    <meta name="twitter:description"
+        content="Projetos que David Luis Silva ajudou a construir na Duka Digital.">
+    <meta name="twitter:image" content="./assets/images/hero-meta.png">
+    <title>Projetos na Duka Digital | David Luis Silva</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./assets/css/constelacao.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" rel="modulepreload">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+    <canvas id="constelacao" aria-hidden="true"></canvas>
+
+    <header class="position-fixed top-0 start-0 w-100 px-5 py-4" style="z-index: 1030;" data-page-header>
+        <div class="d-flex align-items-center justify-content-between">
+            <a href="./index.html#experiencia" class="d-flex text-white" style="padding: 10px; margin: -10px;" aria-label="Voltar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+
+            <nav class="d-flex align-items-center gap-4">
+                <!-- <a href="#sobre" class="text-decoration-none text-white-50">Sobre</a> -->
+                <!-- <a href="#projetos" class="text-decoration-none text-white-50">Projetos</a> -->
+                <!-- <a href="#contato" class="text-decoration-none text-white-50">Contato</a> -->
+            </nav>
+
+            <div class="d-flex align-items-center gap-3">
+                <a href="https://github.com/daviils" target="_blank" rel="noreferrer" aria-label="Abrir GitHub">
+                    <img src="./assets/icons/github.svg" alt="GitHub" width="24" height="24">
+                </a>
+                <a href="https://www.linkedin.com/in/david-silva-66789969/" target="_blank" rel="noreferrer"
+                    aria-label="Abrir LinkedIn">
+                    <img src="./assets/icons/linkedin.svg" alt="LinkedIn" width="24" height="24">
+                </a>
+                <a href="https://wa.me/5511969255516" target="_blank" rel="noreferrer" aria-label="Abrir WhatsApp">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ffffff" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.67.15-.198.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.571-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.051 21.785h-.005a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.889-9.884a9.827 9.827 0 0 1 6.989 2.899 9.825 9.825 0 0 1 2.895 6.994c-.003 5.45-4.437 9.883-9.889 9.883M20.472 3.429A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.946L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.472 3.429" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="cases" data-etapa="cases">
+            <div class="galeria">
+                <div class="peca titulo">
+                    <p class="secao">Duka Digital</p>
+                    <h1>Projetos que ajudei a construir</h1>
+                </div>
+                <article id="tim" class="peca">
+                    <img src="./assets/images/cases/tim.png" alt="" width="140" height="140">
+                    <h3>TIM Tá na Rede</h3>
+                    <p>Canal de comunicação interna que leva novidades e ofertas a 25 mil colaboradores em um só aplicativo. Pelo painel administrativo, a equipe cria, edita e publica os conteúdos, que logo aparecem no celular de todos.</p>
+                </article>
+                <article id="nestle" class="peca">
+                    <img src="./assets/images/cases/nestle.png" alt="" width="140" height="140">
+                    <h3>Vença, Nestlé</h3>
+                    <p>Campanha nacional de incentivo para representantes comerciais. No aplicativo, eles fotografam as gôndolas que montaram, inscrevem as fotos em campanhas e são premiados pela criatividade. Uma galeria guarda os trabalhos e os favoritos de cada um.</p>
+                </article>
+                <article id="pluxee" class="peca">
+                    <img src="./assets/images/cases/pluxee.png" alt="" width="140" height="140">
+                    <h3>Pluxee</h3>
+                    <p>Campanha de engajamento em que os colaboradores interagem com uma linha do tempo, somam pontos e trocam o saldo por prêmios. O projeto reuniu hotsite e aplicativos, do desenvolvimento à manutenção e hospedagem.</p>
+                </article>
+                <article id="cnh" class="peca">
+                    <img src="./assets/images/cases/cnh.png" alt="" width="140" height="140">
+                    <h3>Opere+, CNH</h3>
+                    <p>Plataforma agrícola que usa inteligência artificial para orientar e acompanhar cada etapa do campo: aragem, plantio, pulverização e colheita. Os dados do trabalho viram análises e relatórios que apoiam a gestão do produtor.</p>
+                </article>
+                <article id="santander" class="peca">
+                    <img src="./assets/images/cases/santander.png" alt="" width="140" height="140">
+                    <h3>Programa Trainee, Santander</h3>
+                    <p>Plataforma que leva para o digital a seleção de trainees e simplifica a rotina administrativa do processo. Os responsáveis criam desafios próprios para cada seleção, voltados às áreas de interesse dos candidatos.</p>
+                </article>
+                <article id="pedido-digital" class="peca">
+                    <img src="./assets/images/cases/pedido-digital.png" alt="" width="140" height="140">
+                    <h3>Pedido Digital</h3>
+                    <p>Plataforma de compra e venda que vai além da loja virtual: adapta-se a cada negócio e já reúne os serviços necessários para começar a operar. No painel administrativo, dá para acompanhar e gerenciar tudo em tempo real.</p>
+                </article>
+                <article id="chevrolet" class="peca">
+                    <img src="./assets/images/cases/chevrolet.png" alt="" width="140" height="140">
+                    <h3>Chevrolet</h3>
+                    <p>Campanha nacional de incentivo para os funcionários das concessionárias, com hotsite e aplicativos. A área administrativa traz painéis de indicadores, importação de bases de dados e envio de notificações aos participantes.</p>
+                </article>
+                <article id="volkswagen" class="peca">
+                    <img src="./assets/images/cases/volkswagen.png" alt="" width="140" height="140">
+                    <h3>Volkswagen</h3>
+                    <p>Campanhas de incentivo para as concessionárias da marca, com regras definidas pela matriz alemã. Os índices de desempenho são calculados e exibidos de forma dinâmica, formam o ranking e definem quem é premiado.</p>
+                </article>
+                <div class="percurso" aria-hidden="true"></div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script src="./assets/script/constelacao.js"></script>
+</body>
+
+</html>

@@ -115,33 +115,18 @@ a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
 .tecs { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .tecs li { border: 1px solid #ffffff4d; border-radius: 99px; padding: .4rem 1rem; font-weight: 500; }
 
-/* trajetória: a linha âmbar avança com a rolagem */
-.trajetoria { min-height: 420vh; }
-#hiper { min-height: 300vh; }
-
-.etapas { --avanco: 0; list-style: none; position: relative; margin: .5rem 0 0; padding: 0 0 0 1.75rem; }
-
-.etapas::before,
-.etapas::after {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: .6rem;
-    bottom: .6rem;
-    width: 2px;
-    background: #ffffff2e;
-}
-
-.etapas::after { background: var(--ambar); transform-origin: top; transform: scaleY(var(--avanco)); }
-/* Hiper Saúde: vermelho e azul do logo; no texto, um azul mais claro para dar leitura no fundo escuro */
+/* Hiper Saúde: um azul mais claro que o do logo, para dar leitura no fundo escuro */
 #hiper .secao { color: #4da3f5; }
-#hiper .etapas::after { background: linear-gradient(#f40000, #0070d2); }
-.etapas li { padding: .4rem 0; }
-.etapas h3 { font-size: 1.25rem; font-weight: 600; margin: 0; color: #8f9bab; transition: color .3s; }
-.etapas .ativa h3 { color: var(--texto); }
-.etapas li > div { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s ease, opacity .3s; }
-.etapas li > div > p { overflow: hidden; margin: 0; }
-.etapas .ativa > div { grid-template-rows: 1fr; opacity: 1; }
+
+/* trajetória: a figura acende com a rolagem */
+.trajetoria { min-height: 300vh; }
+
+/* projetos de cada experiência: o clique abre o detalhe na página de cases da empresa */
+.painel .casos-titulo { margin: 1.5rem 0 .5rem; font-size: 1rem; font-weight: 600; color: var(--texto); }
+.casos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1rem; }
+.casos a { display: flex; align-items: center; gap: .75rem; padding: .35rem; border-radius: 99px; color: var(--suave); font-weight: 500; line-height: 1.2; text-decoration: none; transition: background .2s, color .2s; }
+.casos a:hover, .casos a:focus-visible { background: #ffffff1a; color: var(--texto); }
+.casos img { flex: none; width: 44px; height: 44px; border-radius: 50%; }
 
 /* cases: grade simples; com movimento, vira uma galeria 3D percorrida de lado */
 .galeria {
@@ -153,7 +138,7 @@ a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
     gap: 1.5rem;
 }
 
-.peca { padding: 1.25rem 0; }
+.peca { padding: 1.25rem 0; scroll-margin-top: 5rem; }
 /* imagem à esquerda; título e descrição à direita */
 .peca:not(.titulo) { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 1.25rem; align-content: center; }
 .peca img { display: block; width: 7rem; height: 7rem; border-radius: 50%; grid-row: 1 / 3; align-self: center; }
@@ -162,10 +147,10 @@ a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
 .peca p { font-size: 1.05rem; line-height: 1.5; color: var(--suave); margin: 0; }
 .peca.titulo { grid-column: 1 / -1; padding: 0; }
 .peca.titulo .secao { font-size: 1rem; font-weight: 600; color: var(--ambar); margin-bottom: .5rem; }
-.peca.titulo h2 { font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 4rem); line-height: 1.1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.peca.titulo :is(h1, h2) { font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 4rem); line-height: 1.1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
 .percurso { display: none; }
 
-.passeio { min-height: 710vh; }
+.passeio { min-height: calc(100vh + 68vh * (var(--pecas, 10) - 1)); }
 
 .passeio .galeria {
     position: sticky;
@@ -175,7 +160,7 @@ a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
     height: 100vh;
     height: 100svh;
     padding: 0;
-    overflow: hidden;
+    overflow: clip; /* hidden deixaria o navegador rolar o palco de lado ao abrir um link como #tim */
 }
 
 .passeio .peca {
@@ -203,6 +188,21 @@ a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
     transform: scaleX(var(--avanco, 0));
 }
 
+/* projetos: vitrine com imagens grandes e a linha do tempo embaixo */
+.projeto .peca:not(.titulo) { grid-template-columns: 1.7fr 1fr; column-gap: 2rem; }
+.projeto .peca:not(.titulo) img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .75rem; }
+.projeto time { display: block; margin-bottom: .35rem; font-size: 1rem; font-weight: 600; color: var(--ambar); }
+.projeto .titulo > p:not(.secao) { max-width: 36rem; margin-top: 1rem; }
+.projeto .tecs { margin-top: 1.25rem; }
+.projeto.passeio .titulo { align-items: center; }
+.projeto.passeio .tecs { justify-content: center; }
+.projeto.passeio .percurso { left: 12%; bottom: 9vh; width: 76%; height: 2px; background: #ffffff2e; transform: none; }
+.projeto .percurso::after { content: ""; position: absolute; inset: 0; background: var(--ambar); transform-origin: left; transform: scaleX(var(--avanco, 0)); }
+.projeto .marco { position: absolute; top: 50%; z-index: 1; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #566273; transition: background .3s; }
+.projeto .marco::after { content: attr(data-quando); position: absolute; top: 1.15rem; left: 50%; transform: translateX(-50%); font-size: .85rem; white-space: nowrap; color: #8f9bab; transition: color .3s; }
+.projeto .marco.passou { background: var(--ambar); }
+.projeto .marco.ativa::after { color: var(--texto); font-weight: 600; }
+
 /* nomes dos grupos de tecnologia, posicionados pelo script */
 .rotulo {
     position: fixed;
@@ -223,8 +223,10 @@ a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
     .pontos li { padding: .35rem 0; font-size: .95rem; }
     .tecs { gap: .35rem; margin-top: .75rem !important; }
     .tecs li { padding: .25rem .6rem; font-size: .85rem; }
-    .etapas h3 { font-size: 1.1rem; }
-    .etapas li { padding: .25rem 0; }
+    .painel .casos-titulo { margin: .75rem 0 .25rem; }
+    .casos { gap: 0 .5rem; }
+    .casos a { gap: .5rem; padding: .25rem; font-size: .9rem; }
+    .casos img { width: 36px; height: 36px; }
     .rotulo { font-size: .85rem; }
     /* tela estreita: imagem ao lado do título, descrição embaixo na largura toda */
     .passeio .peca:not(.titulo) { column-gap: 1rem; row-gap: 1rem; }
@@ -232,6 +234,13 @@ a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
     .passeio .destaque img { width: 7.5rem; height: 7.5rem; }
     .passeio .peca h3 { align-self: center; margin: 0; }
     .passeio .peca:not(.titulo) p { grid-column: 1 / -1; }
+    /* projetos: imagem em cima, na largura toda */
+    .projeto .peca:not(.titulo) { grid-template-columns: 1fr; grid-template-rows: auto; row-gap: .75rem; }
+    .projeto .peca:not(.titulo) img { grid-row: auto; }
+    .projeto.passeio .peca { padding: 0; }
+    .projeto .marco::after { font-size: .75rem; }
+    /* muitas datas não cabem lado a lado: mostra só a da fase atual */
+    .projeto .marco:not(.ativa)::after { opacity: 0; }
 }
 
 @media (max-width: 575.98px) {
@@ -240,18 +249,13 @@ a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
 }
 
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
-    .cena, .trajetoria, #hiper { min-height: 100vh; }
+    .cena, .trajetoria { min-height: 100vh; }
     .painel { position: static; }
-    .etapas h3 { color: var(--texto); }
-    .etapas li > div { grid-template-rows: 1fr; opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cena, .trajetoria, #hiper { min-height: 130vh; }
+    .cena, .trajetoria { min-height: 130vh; }
     .painel { position: static; }
-    .etapas { --avanco: 1; }
-    .etapas h3 { color: var(--texto); }
-    .etapas li > div { grid-template-rows: 1fr; opacity: 1; transition: none; }
 }
 
 /* celulares baixos: texto compacto para não encostar na figura */
@@ -261,8 +265,6 @@ a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
     .pontos { display: flex; gap: 1.25rem; }
     .pontos li { font-size: 0; border: 0; }
     .pontos strong { font-size: .95rem; margin: 0; }
-    .etapas h3 { font-size: 1rem; }
-    .etapas li { padding: .1rem 0; }
     .passeio .peca img { width: 5rem; height: 5rem; }
     .passeio .destaque img { width: 6rem; height: 6rem; }
     .passeio .peca p { font-size: .98rem; line-height: 1.45; }

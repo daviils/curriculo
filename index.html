@@ -90,17 +90,16 @@
             </div>
         </section>
 
-        <section id="hiper" class="cena trajetoria" data-etapa="hiper">
+        <section id="hiper" class="cena" data-etapa="hiper">
             <div class="painel">
                 <p class="secao">Experiência</p>
                 <h2>Grupo Hiper Saúde, Vila Olímpia</h2>
                 <p>Desenvolvedor Frontend Sênior, desde setembro de 2026.</p>
-                <p>Desenvolvimento de um sistema para os licenciados que analisa, em produtos farmacêuticos:</p>
-                <ol class="etapas">
-                    <li class="ativa"><h3>Compra</h3></li>
-                    <li><h3>Venda</h3></li>
-                    <li><h3>Estoque</h3></li>
-                </ol>
+                <p>Desenvolvimento de um sistema para os licenciados que analisa compra, venda e estoque de produtos farmacêuticos.</p>
+                <p class="casos-titulo">Projeto que ajudo a construir</p>
+                <ul class="casos">
+                    <li><a href="./cases-hiper.html#otimiza"><img src="./assets/images/cases/otimiza.webp" alt="" width="44" height="44">Otimiza</a></li>
+                </ul>
                 <ul class="tecs mt-4"><li>React</li><li>Next.js</li><li>Cloudflare</li><li>Claude Code</li></ul>
             </div>
         </section>
@@ -110,81 +109,48 @@
                 <p class="secao">Experiência</p>
                 <h2>Duka Digital, Jundiaí</h2>
                 <p>Software Engineer, de outubro de 2019 a maio de 2026.</p>
-                <ol class="etapas">
-                    <li class="ativa">
-                        <h3>Arquitetura</h3>
-                        <div><p>Construção e evolução de projetos web e mobile, da arquitetura inicial à publicação nas lojas.</p></div>
-                    </li>
-                    <li>
-                        <h3>Tecnologia</h3>
-                        <div><p>Pesquisa e avaliação de frameworks e ferramentas para modernizar os produtos da empresa.</p></div>
-                    </li>
-                    <li>
-                        <h3>Time</h3>
-                        <div><p>Revisões de código, resolução de problemas e apoio a desenvolvedores menos experientes.</p></div>
-                    </li>
-                    <li>
-                        <h3>Publicação</h3>
-                        <div><p>Builds, versões e envio de aplicativos Android e iOS para Google Play e App Store.</p></div>
-                    </li>
-                    <li>
-                        <h3>Inteligência artificial</h3>
-                        <div><p>Ferramentas de IA para acelerar entregas e automatizar tarefas do dia a dia.</p></div>
-                    </li>
-                </ol>
+                <p class="casos-titulo">Projetos que ajudei a construir</p>
+                <ul class="casos">
+                    <li><a href="./cases-duka.html#tim"><img src="./assets/images/cases/tim.png" alt="" width="44" height="44">TIM Tá na Rede</a></li>
+                    <li><a href="./cases-duka.html#nestle"><img src="./assets/images/cases/nestle.png" alt="" width="44" height="44">Vença, Nestlé</a></li>
+                    <li><a href="./cases-duka.html#pluxee"><img src="./assets/images/cases/pluxee.png" alt="" width="44" height="44">Pluxee</a></li>
+                    <li><a href="./cases-duka.html#cnh"><img src="./assets/images/cases/cnh.png" alt="" width="44" height="44">Opere+, CNH</a></li>
+                    <li><a href="./cases-duka.html#santander"><img src="./assets/images/cases/santander.png" alt="" width="44" height="44">Trainee, Santander</a></li>
+                    <li><a href="./cases-duka.html#pedido-digital"><img src="./assets/images/cases/pedido-digital.png" alt="" width="44" height="44">Pedido Digital</a></li>
+                    <li><a href="./cases-duka.html#chevrolet"><img src="./assets/images/cases/chevrolet.png" alt="" width="44" height="44">Chevrolet</a></li>
+                    <li><a href="./cases-duka.html#volkswagen"><img src="./assets/images/cases/volkswagen.png" alt="" width="44" height="44">Volkswagen</a></li>
+                </ul>
             </div>
         </section>
 
-        <section id="cases" data-etapa="cases">
+        <!-- projetos em desenvolvimento: uma vitrine cuja linha do tempo sai das datas (<time>) das peças.
+             Para registrar uma evolução, copie um <article> inteiro, cole depois do último e troque imagem,
+             data, título e texto. A imagem fica em assets/images/projetos, de preferência em 16:10.
+             Para outro projeto, copie a <section> inteira e dê a ela um id e um data-etapa só dela. -->
+        <section id="house-trap" class="projeto" data-etapa="house-trap">
             <div class="galeria">
                 <div class="peca titulo">
-                    <p class="secao">Cases na Grupo Hiper Saúde e na Duka Digital</p>
-                    <h2>Projetos que ajudei a construir</h2>
+                    <p class="secao">Em desenvolvimento</p>
+                    <h2>House Trap</h2>
+                    <p>Jogo 3D no navegador para 2 a 4 jogadores: esconda armadilhas, ache uma arma e seja o último de pé.</p>
+                    <ul class="tecs"><li>Three.js</li><li>Next.js</li><li>TypeScript</li><li>Cloudflare</li></ul>
+                    <a href="https://housetrap.davils.com.br/" target="_blank" rel="noreferrer"
+                        class="btn btn-light fw-semibold mt-4 px-4 py-2">Jogar agora</a>
                 </div>
-                <article class="peca destaque">
-                    <img src="./assets/images/cases/otimiza.webp" alt="Aplicativo Otimiza aberto em um celular, com alertas e resumo de vendas" width="436" height="436">
-                    <h3>Otimiza, Grupo Hiper Saúde</h3>
-                    <p>Plataforma de gestão para farmácias licenciadas, na web e no celular. Reúne vendas, estoque, ticket médio e margem em um só lugar, com alertas de ruptura e de oportunidades de mercado, para acompanhar a loja de onde estiver.</p>
+                <article class="peca">
+                    <img src="./assets/images/projetos/house-trap-1.webp" alt="Primeira versão do House Trap: sala da casa térrea, com sofá ao fundo, o jogador e dois robôs" width="1179" height="737">
+                    <h3><time datetime="2026-12-29">29 dez 2026</time> Primeira versão</h3>
+                    <p>Partidas de 2 a 4 jogadores e treino contra robôs, em uma casa térrea com cozinha, sala, corredor, quarto e banheiro.</p>
                 </article>
                 <article class="peca">
-                    <img src="./assets/images/cases/tim.png" alt="" width="140" height="140">
-                    <h3>TIM Tá na Rede</h3>
-                    <p>Canal de comunicação interna que leva novidades e ofertas a 25 mil colaboradores em um só aplicativo. Pelo painel administrativo, a equipe cria, edita e publica os conteúdos, que logo aparecem no celular de todos.</p>
+                    <img src="./assets/images/projetos/house-trap-2.webp" alt="Tela inicial do jogo, com as opções de criar partida, entrar com um código e treinar" width="1179" height="737">
+                    <h3><time datetime="2026-12-30">30 dez 2026</time> No ar</h3>
+                    <p>Publicação no Cloudflare: o jogo abre direto no navegador, e basta passar o código da partida para chamar os amigos.</p>
                 </article>
                 <article class="peca">
-                    <img src="./assets/images/cases/nestle.png" alt="" width="140" height="140">
-                    <h3>Vença, Nestlé</h3>
-                    <p>Campanha nacional de incentivo para representantes comerciais. No aplicativo, eles fotografam as gôndolas que montaram, inscrevem as fotos em campanhas e são premiados pela criatividade. Uma galeria guarda os trabalhos e os favoritos de cada um.</p>
-                </article>
-                <article class="peca">
-                    <img src="./assets/images/cases/pluxee.png" alt="" width="140" height="140">
-                    <h3>Pluxee</h3>
-                    <p>Campanha de engajamento em que os colaboradores interagem com uma linha do tempo, somam pontos e trocam o saldo por prêmios. O projeto reuniu hotsite e aplicativos, do desenvolvimento à manutenção e hospedagem.</p>
-                </article>
-                <article class="peca">
-                    <img src="./assets/images/cases/cnh.png" alt="" width="140" height="140">
-                    <h3>Opere+, CNH</h3>
-                    <p>Plataforma agrícola que usa inteligência artificial para orientar e acompanhar cada etapa do campo: aragem, plantio, pulverização e colheita. Os dados do trabalho viram análises e relatórios que apoiam a gestão do produtor.</p>
-                </article>
-                <article class="peca">
-                    <img src="./assets/images/cases/santander.png" alt="" width="140" height="140">
-                    <h3>Programa Trainee, Santander</h3>
-                    <p>Plataforma que leva para o digital a seleção de trainees e simplifica a rotina administrativa do processo. Os responsáveis criam desafios próprios para cada seleção, voltados às áreas de interesse dos candidatos.</p>
-                </article>
-                <article class="peca">
-                    <img src="./assets/images/cases/pedido-digital.png" alt="" width="140" height="140">
-                    <h3>Pedido Digital</h3>
-                    <p>Plataforma de compra e venda que vai além da loja virtual: adapta-se a cada negócio e já reúne os serviços necessários para começar a operar. No painel administrativo, dá para acompanhar e gerenciar tudo em tempo real.</p>
-                </article>
-                <article class="peca">
-                    <img src="./assets/images/cases/chevrolet.png" alt="" width="140" height="140">
-                    <h3>Chevrolet</h3>
-                    <p>Campanha nacional de incentivo para os funcionários das concessionárias, com hotsite e aplicativos. A área administrativa traz painéis de indicadores, importação de bases de dados e envio de notificações aos participantes.</p>
-                </article>
-                <article class="peca">
-                    <img src="./assets/images/cases/volkswagen.png" alt="" width="140" height="140">
-                    <h3>Volkswagen</h3>
-                    <p>Campanhas de incentivo para as concessionárias da marca, com regras definidas pela matriz alemã. Os índices de desempenho são calculados e exibidos de forma dinâmica, formam o ranking e definem quem é premiado.</p>
+                    <img src="./assets/images/projetos/house-trap-3.webp" alt="House Trap com segundo andar: escada no fundo da sala, três personagens, um deles com uma espada, e armadilhas no chão" width="1179" height="737">
+                    <h3><time datetime="2026-12-30">30 dez 2026</time> Segundo andar</h3>
+                    <p>Escada para um andar novo, com dois quartos e banheiro, área de churrasco no térreo e novas regras de armadilhas e esconderijo.</p>
                 </article>
                 <div class="percurso" aria-hidden="true"></div>
             </div>
